@@ -39,11 +39,10 @@ public class AnvilEvents {
         if (item == ModItems.RUNE_EL.get())
             return "el";
         if (safeHas(ModItems.RUNE_TIR, item))
-            return "tir"; // optional if you've added it
+            return "tir";
         return null;
     }
 
-    // Handles the case where RUNE_TIR may not exist in your code yet
     private static boolean safeHas(net.minecraftforge.registries.RegistryObject<Item> ro, Item item) {
         try {
             return ro != null && ro.isPresent() && ro.get() == item;

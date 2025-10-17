@@ -1,4 +1,5 @@
 {
   "java.compile.nullAnalysis.mode": "disabled",
-  "editor.defaultFormatter": "redhat.java"
+  "editor.defaultFormatter": "redhat.java",
+  "files.autoSave": "afterDelay"
 }
