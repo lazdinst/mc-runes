@@ -17,17 +17,19 @@ public class RuneEffects {
 
     @SubscribeEvent
     public static void onAttack(AttackEntityEvent event) {
-        if (!(event.getTarget() instanceof LivingEntity target)) return;
+        if (!(event.getTarget() instanceof LivingEntity target))
+            return;
 
         Player player = event.getEntity();
         ItemStack weapon = player.getMainHandItem();
-        if (!(weapon.getItem() instanceof SwordItem)) return;
+        if (!(weapon.getItem() instanceof SwordItem))
+            return;
 
-var runes = SocketNbt.getRunes(weapon);
-int sockets = SocketNbt.getSockets(weapon);
-var word = com.runesmod.runewords.Runewords.matchExact(runes, sockets);
-if (word == null) return;
-
+        var runes = SocketNbt.getRunes(weapon);
+        int sockets = SocketNbt.getSockets(weapon);
+        var word = com.runesmod.runewords.Runewords.matchExact(runes, sockets);
+        if (word == null)
+            return;
 
         switch (word.id()) {
             case "steel" -> {

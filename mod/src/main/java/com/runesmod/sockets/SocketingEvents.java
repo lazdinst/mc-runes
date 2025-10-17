@@ -18,11 +18,13 @@ public class SocketingEvents {
     @SubscribeEvent
     public static void onRightClick(PlayerInteractEvent.RightClickItem e) {
         ItemStack used = e.getItemStack();
-        if (used.getItem() != ModItems.SOCKET_KIT.get()) return;
+        if (used.getItem() != ModItems.SOCKET_KIT.get())
+            return;
 
         Player p = e.getEntity();
         ItemStack main = p.getMainHandItem();
-        if (!(main.getItem() instanceof SwordItem)) return;
+        if (!(main.getItem() instanceof SwordItem))
+            return;
 
         int sockets = SocketNbt.getSockets(main);
         if (sockets >= MAX_SOCKETS) {
@@ -31,12 +33,12 @@ public class SocketingEvents {
         }
 
         SocketNbt.setSockets(main, sockets + 1);
-        if (!p.getAbilities().instabuild) used.shrink(1);
+        if (!p.getAbilities().instabuild)
+            used.shrink(1);
 
         p.displayClientMessage(
                 Component.literal("Added a socket (" + (sockets + 1) + "/" + MAX_SOCKETS + ")"),
-                true
-        );
+                true);
 
         e.setCancellationResult(InteractionResult.SUCCESS);
         e.setCanceled(true);
