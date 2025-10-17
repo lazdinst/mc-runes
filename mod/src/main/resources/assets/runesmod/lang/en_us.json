@@ -1,5 +1,4 @@
 {
-  "item.runesmod.rune_el": "El Rune",
-  "item.runesmod.rune_tir": "Tir Rune",
-  "item.runesmod.socket_kit": "Socket Kit"
+  "block.runesmod.socketing_table": "Socketing Table",
+  "container.runesmod.socketing": "Socketing"
 }

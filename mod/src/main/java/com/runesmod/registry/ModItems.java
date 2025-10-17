@@ -1,6 +1,7 @@
 package com.runesmod.registry;
 
 import com.runesmod.RunesMod;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -20,4 +21,8 @@ public final class ModItems {
 
         public static final RegistryObject<Item> SOCKET_KIT = ITEMS.register("socket_kit",
                         () -> new Item(new Item.Properties().stacksTo(16)));
+        // in your ModItems class
+        public static final RegistryObject<Item> SOCKETING_TABLE = ITEMS.register("socketing_table",
+                        () -> new BlockItem(ModBlocks.SOCKETING_TABLE.get(), new Item.Properties()));
+
 }

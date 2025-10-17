@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "runesmod:block/socketing_table" }
+  }
+}
