@@ -27,7 +27,7 @@ public class RuneEffects {
 
         var runes = SocketNbt.getRunes(weapon);
         int sockets = SocketNbt.getSockets(weapon);
-        var word = com.runesmod.runewords.Runewords.matchExact(runes, sockets);
+        var word = Runewords.matchExact(runes, sockets);
         if (word == null)
             return;
 
