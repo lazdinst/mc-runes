@@ -28,9 +28,14 @@ public class TooltipEvents {
                     .literal("Sockets: " + runes.size() + "/" + sockets)
                     .withStyle(ChatFormatting.GRAY));
         }
+
+        // Display inserted runes
         if (!runes.isEmpty()) {
             e.getToolTip().add(net.minecraft.network.chat.Component
-                    .literal("Runes: " + String.join(" - ", runes))
+                    .literal("Runes: " + runes.stream()
+                            .map(rune -> rune.substring(0, 1).toUpperCase() + rune.substring(1).toLowerCase())
+                            .reduce((a, b) -> a + " - " + b)
+                            .orElse(""))
                     .withStyle(ChatFormatting.DARK_AQUA));
         }
 
@@ -45,10 +50,6 @@ public class TooltipEvents {
                         .literal("  " + line)
                         .withStyle(ChatFormatting.DARK_GREEN));
             }
-        } else if (!runes.isEmpty() && runes.size() < sockets) {
-            e.getToolTip().add(net.minecraft.network.chat.Component
-                    .literal("Runeword: (incomplete)")
-                    .withStyle(ChatFormatting.DARK_GRAY));
         }
     }
 }
