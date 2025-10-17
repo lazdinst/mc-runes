@@ -1,0 +1,10 @@
+modLoader="javafml" # This is REQUIRED
+loaderVersion="[47,)" # This means "Forge 47.x and up"
+license="MIT" # Or whatever license you want
+
+[[mods]]
+modId="runesmod" # MUST match package & folder
+version="1.0.0"
+displayName="Runes Mod"
+authors="You"
+description='A Diablo 2-style rune and socket system for Minecraft.'
