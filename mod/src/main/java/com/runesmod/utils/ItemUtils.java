@@ -102,4 +102,10 @@ public class ItemUtils {
       return false;
     }
   }
+
+  public static boolean isRuneword(ItemStack stack) {
+    int sockets = com.runesmod.sockets.SocketNbt.getSockets(stack);
+    java.util.List<String> runes = com.runesmod.sockets.SocketNbt.getRunes(stack);
+    return com.runesmod.runewords.Runewords.matchExact(runes, sockets) != null;
+  }
 }

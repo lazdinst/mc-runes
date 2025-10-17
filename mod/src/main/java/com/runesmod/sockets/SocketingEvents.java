@@ -6,6 +6,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import com.runesmod.utils.ItemUtils;
 import net.minecraft.world.item.SwordItem;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -17,24 +18,37 @@ public class SocketingEvents {
 
     @SubscribeEvent
     public static void onRightClick(PlayerInteractEvent.RightClickItem e) {
-        ItemStack used = e.getItemStack();
-        if (used.getItem() != ModItems.SOCKET_KIT.get())
+        ItemStack offhand = e.getItemStack();
+        if (offhand.getItem() != ModItems.SOCKET_KIT.get())
             return;
 
         Player p = e.getEntity();
-        ItemStack main = p.getMainHandItem();
-        if (!(main.getItem() instanceof SwordItem))
+        ItemStack mainHand = p.getMainHandItem();
+        // Validate the main hand item is a sword
+        // TODO: expand to other item types later
+        if (!(mainHand.getItem() instanceof SwordItem))
             return;
 
-        int sockets = SocketNbt.getSockets(main);
-        if (sockets >= MAX_SOCKETS) {
+        // Check if the item is already a runeword
+        if (ItemUtils.isRuneword(mainHand)) {
+            p.displayClientMessage(Component.literal("This item already has a runeword."), true);
+            e.setCancellationResult(InteractionResult.FAIL);
+            e.setCanceled(true);
+            return;
+        }
+
+        // Get the current number of sockets on the item
+        int sockets = SocketNbt.getSockets(mainHand);
+        boolean canSocket = sockets < MAX_SOCKETS;
+
+        if (!canSocket) {
             p.displayClientMessage(Component.literal("No more sockets can be added."), true);
             return;
         }
 
-        SocketNbt.setSockets(main, sockets + 1);
+        SocketNbt.setSockets(mainHand, sockets + 1);
         if (!p.getAbilities().instabuild)
-            used.shrink(1);
+            offhand.shrink(1);
 
         p.displayClientMessage(
                 Component.literal("Added a socket (" + (sockets + 1) + "/" + MAX_SOCKETS + ")"),
