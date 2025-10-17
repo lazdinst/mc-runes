@@ -26,7 +26,7 @@ public class TooltipEvents {
         if (sockets > 0) {
             e.getToolTip().add(net.minecraft.network.chat.Component
                     .literal("Sockets: " + runes.size() + "/" + sockets)
-                    .withStyle(ChatFormatting.GRAY));
+                    .withStyle(ChatFormatting.DARK_GRAY));
         }
 
         // Display inserted runes
@@ -34,9 +34,9 @@ public class TooltipEvents {
             e.getToolTip().add(net.minecraft.network.chat.Component
                     .literal("Runes: " + runes.stream()
                             .map(rune -> rune.substring(0, 1).toUpperCase() + rune.substring(1).toLowerCase())
-                            .reduce((a, b) -> a + " - " + b)
+                            .reduce((a, b) -> a + b)
                             .orElse(""))
-                    .withStyle(ChatFormatting.DARK_AQUA));
+                    .withStyle(ChatFormatting.GOLD));
         }
 
         // Show runeword only if the rune sequence EXACTLY fills all sockets

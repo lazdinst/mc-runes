@@ -26,8 +26,11 @@ public class ItemUtils {
     if (word != null) {
       // Example: "Steel (Iron Sword)"
       String base = baseItem.getHoverName().getString();
-      out.setHoverName(Component.literal(
-          word.displayName() + " (" + base + ")").withStyle(ChatFormatting.AQUA));
+      Component runewordName = Component.literal(word.displayName()).withStyle(ChatFormatting.GOLD,
+          ChatFormatting.BOLD);
+      Component baseName = Component.literal(" [" + base + "]").withStyle(ChatFormatting.GRAY);
+      out.setHoverName(runewordName.copy().append(baseName));
+
     }
   }
 
@@ -78,7 +81,7 @@ public class ItemUtils {
     List<String> runes = SocketNbt.getRunes(stack);
 
     if (sockets > 0) {
-      tooltip.add(Component.literal("Sockets: " + usedSockets + "/" + sockets).withStyle(ChatFormatting.GRAY));
+      tooltip.add(Component.literal("Sockets: " + usedSockets + "/" + sockets).withStyle(ChatFormatting.DARK_GRAY));
       if (!runes.isEmpty()) {
         tooltip.add(Component.literal("Runes:").withStyle(ChatFormatting.DARK_GRAY));
         for (String rune : runes) {
